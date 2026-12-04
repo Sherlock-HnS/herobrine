@@ -778,6 +778,7 @@ else
 
     local Hallucinations = {}
     local NEXT_SPAWN_TIME = 0
+    local NEXT_SCAN_TIME = 0
 
     local function CanHallucinate(ply)
         if #PositionsToCheck == 0 then return false end
@@ -890,16 +891,19 @@ else
     hook.Add("Think", "ClientHallucinationSystem_FIXED", function()
         local ply = LocalPlayer()
         if ! IsValid(ply) then return end
-        local entities = {}
+        -- varrer todas as entidades todo quadro pesa: 4x por segundo basta
+        if CurTime() >= NEXT_SCAN_TIME then
+            NEXT_SCAN_TIME = CurTime() + 0.25
+            local entities = {}
 
-        for _, ent in ipairs(ents.GetAll()) do
-            if ! IsValid(ent) then continue end
-            if ent.formTable then else continue end
-            if ent.formTable.redimated_herobrine then else continue end
-            table.insert(entities, ent:GetPos())
+            for _, ent in ipairs(ents.GetAll()) do
+                if IsValid(ent) and ent.formTable and ent.formTable.redimated_herobrine then
+                    table.insert(entities, ent:GetPos())
+                end
+            end
+
+            PositionsToCheck = entities
         end
-
-        PositionsToCheck = entities
 
 
         for i = #Hallucinations, 1, -1 do
