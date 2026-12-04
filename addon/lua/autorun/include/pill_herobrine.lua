@@ -1312,7 +1312,8 @@ pk_pills.register('rpp_herobrine', {
                 local ed = EffectData()
                 ed:SetOrigin(ply:GetPos() + Vector(0, 0, 0))
                 ed:SetEntity(ply)
-                util.Effect("Herobrine_thunder_red", ed)
+                -- a tecla é um hook com predição: sem isto o próprio Herobrine não recebe o raio
+                util.Effect("Herobrine_thunder_red", ed, true, true)
 
                 ent:RemoveCallOnRemove("RemoveSound" .. ent:EntIndex())
                 ent:StopSound("redimated/herobrine/spectural_ambiance.wav")
@@ -1438,6 +1439,23 @@ pk_pills.register('rpp_herobrine', {
             }
             if IsValid(ply) and IsValid(ent) then
                 pk_pills.setCostumeMoveSpeed(ent, speed.walk, speed.run, speed.ducked, speed.jumppower)
+            end
+
+            -- Névoa: no HnS formTable.cloak é removido (some com a camuflagem da base),
+            -- então o próprio pack controla a transparência do boneco.
+            local puppet = IsValid(ent) and ent:GetPuppet()
+            if IsValid(puppet) and not ent.formTable.cloak then
+                local color = puppet:GetColor()
+                local target = ent.iscloaked and 0 or 255
+                if color.a ~= target then
+                    color.a = math.Approach(color.a, target, 5)
+                    puppet:SetColor(color)
+                    puppet:DrawShadow(color.a > 0)
+                    if IsValid(ent.wepmdl) then
+                        ent.wepmdl:SetRenderMode(RENDERMODE_TRANSALPHA)
+                        ent.wepmdl:SetColor(color)
+                    end
+                end
             end
         end
     end,
