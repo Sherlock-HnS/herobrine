@@ -7,6 +7,8 @@ function EFFECT:Init(data)
     self.Pos = data:GetOrigin()
     self.StartPos = self.Pos + Vector(0, 0, 1200)
     self.DieTime = CurTime() + 0.25
+    -- o raio sobe 1200 unidades: sem isto ele some quando a base sai da tela
+    self:SetRenderBoundsWS(self.Pos, self.StartPos, Vector(128, 128, 128))
 
     local dlight = DynamicLight(self:EntIndex())
     if dlight then
