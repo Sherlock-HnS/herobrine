@@ -743,7 +743,7 @@ else
             local ent = ply.pk_pill_ent
             if IsValid(ply.pk_pill_ent) and ply.pk_pill_ent.formTable == pk_pills.getPillTable("rpp_herobrine") then
                 local entsToOutline = {}
-                for _, ent2 in ipairs(ents.GetAll()) do
+                for _, ent2 in ipairs(pk_pills.getLivingEnts and pk_pills.getLivingEnts() or ents.GetAll()) do
                     if ! IsValid(ent2) then continue end
                     if ent2:IsWorld() then continue end
 
