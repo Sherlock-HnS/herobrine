@@ -1091,6 +1091,7 @@ pk_pills.packStart("Herobrine", "rpp_herobrine", "pills/redimated_herobrine.png"
 
 pk_pills.register('rpp_herobrine', {
     printName = 'Herobrine',
+    hnsHitbox = {}, -- Hitbox API: caixa = hull da pill (tiros redirecionados)
     modelScale = '1.0',
     type = 'ply',
     model = "models/redimated/herobrine.mdl",
